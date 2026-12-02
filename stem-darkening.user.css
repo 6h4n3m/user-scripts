@@ -4,11 +4,15 @@
 @namespace https://github.com/6h4n3m/user-scripts
 @description Apply subtle stem darkening to text across all websites.
 @author Ahmed Ghanem
-@version 1.0.0
+@version 1.0.1
 @updateURL https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/stem-darkening.user.css
 ==/UserStyle==
 */
 
 * {
   -webkit-text-stroke: 0.15px currentColor;
+}
+
+::selection {
+  -webkit-text-stroke: 0 transparent;
 }
