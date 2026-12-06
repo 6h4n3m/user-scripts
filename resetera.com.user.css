@@ -1,0 +1,54 @@
+/*
+==UserStyle==
+@name ResetEra
+@namespace https://github.com/6h4n3m/user-scripts
+@description Use Ubuntu for text and Berkeley Mono Variable for code on ResetEra.
+@author Ahmed Ghanem
+@version 1.0.0
+@updateURL https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/resetera.com.user.css
+==/UserStyle==
+*/
+
+@-moz-document domain("resetera.com") {
+
+  html,
+  button,
+  input,
+  optgroup,
+  select,
+  textarea,
+  .block-desc,
+  .blocks-desc,
+  .avatar-update,
+  .uix_logo--text,
+  .p-pageWrapper .p-body-header .p-title-value,
+  .message-body,
+  .block--category .block-header .node-description,
+  .fr-box.fr-basic .fr-element,
+  .fr-wrapper .fr-placeholder,
+  .fr-tooltip,
+  .fr-modal,
+  .fr-popup,
+  .fr-toolbar {
+    font-family: "Ubuntu", Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Oxygen, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue",
+      sans-serif;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp,
+  .input.input--code,
+  .fr-view code,
+  .bbCodeCode,
+  .bbCodeInline {
+    font-family: "Berkeley Mono Variable", Monaco, Menlo, Consolas,
+      "Roboto Mono", "Andale Mono", "Ubuntu Mono", monospace;
+  }
+
+  .is-unread .structItem-title {
+    font-weight: 400;
+  }
+
+}
