@@ -2,9 +2,9 @@
 ==UserStyle==
 @name ResetEra
 @namespace https://github.com/6h4n3m/user-scripts
-@description Use Ubuntu for text and Berkeley Mono Variable for code on ResetEra.
+@description Use Ubuntu for text, Berkeley Mono Variable for code, and fix post spacing on ResetEra.
 @author Ahmed Ghanem
-@version 1.0.0
+@version 1.0.1
 @updateURL https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/resetera.com.user.css
 ==/UserStyle==
 */
@@ -49,6 +49,10 @@
 
   .is-unread .structItem-title {
     font-weight: 400;
+  }
+
+  .block--messages.block .message + .samCodeUnit + .message {
+    margin-top: 12px;
   }
 
 }
