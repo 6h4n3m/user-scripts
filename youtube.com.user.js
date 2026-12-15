@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Preferred Quality
 // @namespace    ahmed.youtube.preferred.quality
-// @version      1.0.2
+// @version      1.0.3
 // @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/youtube.com.user.js
 // @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/youtube.com.user.js
 // @description  Prefer 1080p Premium when available, otherwise 1440p, otherwise 1080p and down.
@@ -23,7 +23,7 @@
 
   const QUALITY_ORDER = ['hd1440', 'hd1080', 'hd720', 'large', 'medium', 'small', 'tiny'];
   const PLAYER_SELECTOR = '#movie_player, #shorts-player';
-  const confirmed = new WeakMap();
+  const applied = new WeakMap();
 
   function pickQuality(list) {
     const playable = list.filter(
@@ -44,7 +44,7 @@
     return playable[0];
   }
 
-  function apply(player, isPlaying = false) {
+  function apply(player) {
     if (
       !player ||
       typeof player.getAvailableQualityData !== 'function' ||
@@ -55,7 +55,7 @@
     }
 
     const videoId = player.getVideoData?.()?.video_id;
-    if (!videoId || confirmed.get(player) === videoId) return;
+    if (!videoId || applied.get(player) === videoId) return;
 
     const list = player.getAvailableQualityData();
     if (!Array.isArray(list) || !list.length) return;
@@ -63,36 +63,28 @@
     const target = pickQuality(list);
     if (!target) return;
 
-    const hasPref = typeof player.getPreferredQuality === 'function';
-    const pref = hasPref ? player.getPreferredQuality() : null;
-
-    if (!hasPref || !pref || pref === 'auto' || pref === 'unknown') {
-      if (target.formatId) {
-        player.setPlaybackQualityRange(target.quality, target.quality, target.formatId);
-      } else {
-        player.setPlaybackQualityRange(target.quality, target.quality);
-      }
-    }
-
-    if (isPlaying) {
-      const prefAfter = hasPref ? player.getPreferredQuality() : null;
-      if (!hasPref || (prefAfter && prefAfter !== 'auto' && prefAfter !== 'unknown')) {
-        confirmed.set(player, videoId);
-      }
+    applied.set(player, videoId);
+    if (target.formatId) {
+      player.setPlaybackQualityRange(target.quality, target.quality, target.formatId);
+    } else {
+      player.setPlaybackQualityRange(target.quality, target.quality);
     }
   }
 
-  function onMediaEvent(event) {
-    if (!(event.target instanceof HTMLVideoElement)) return;
-    const player = event.target.closest(PLAYER_SELECTOR);
-    if (player) apply(player, event.type === 'playing');
-  }
+  document.addEventListener(
+    'loadedmetadata',
+    event => {
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      const player = event.target.closest(PLAYER_SELECTOR);
+      if (player) apply(player);
+    },
+    true
+  );
 
-  for (const type of ['loadedmetadata', 'play', 'playing']) {
-    document.addEventListener(type, onMediaEvent, true);
-  }
-
-  for (const player of document.querySelectorAll(PLAYER_SELECTOR)) {
-    apply(player, player.getPlayerState?.() === 1);
+  for (const video of document.querySelectorAll('video')) {
+    if (video.readyState >= 1) {
+      const player = video.closest(PLAYER_SELECTOR);
+      if (player) apply(player);
+    }
   }
 })();
