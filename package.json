@@ -1,0 +1,12 @@
+{
+  "name": "user-scripts",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

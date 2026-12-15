@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+staged_src=$(git diff --cached --name-only --diff-filter=ACM -- 'src/' 'tsconfig.json')
+[ -z "$staged_src" ] && exit 0
+
+if [ -x ./node_modules/.bin/tsc ]; then
+  ./node_modules/.bin/tsc
+else
+  echo "error: TypeScript compiler not found. Run 'npm install' first." >&2
+  exit 1
+fi
+
+for ts_file in src/*.user.ts; do
+  [ -f "$ts_file" ] || continue
+  js_file="$(basename "${ts_file%.ts}.js")"
+  if [ -f "$js_file" ] && ! git diff --quiet -- "$js_file"; then
+    git add "$js_file"
+  fi
+done
