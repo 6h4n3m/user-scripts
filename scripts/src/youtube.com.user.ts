@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         YouTube Preferred Quality
 // @namespace    ahmed.youtube.preferred.quality
-// @version      1.0.5
-// @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/youtube.com.user.js
-// @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/youtube.com.user.js
+// @version      1.1.0
+// @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/scripts/dist/youtube.com.user.js
+// @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/scripts/dist/youtube.com.user.js
 // @description  Prefer 1080p Premium when available, otherwise 1440p, otherwise 1080p and down.
 // @author       Ahmed Ghanem
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com

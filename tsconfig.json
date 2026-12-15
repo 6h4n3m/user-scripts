@@ -2,14 +2,14 @@
   "compilerOptions": {
     "target": "ES2025",
     "lib": ["ES2025", "DOM", "DOM.Iterable"],
-    "rootDir": "src",
-    "outDir": ".",
+    "rootDir": "scripts/src",
+    "outDir": "scripts/dist",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noEmitOnError": true,
     "removeComments": false,
     "moduleDetection": "auto"
   },
-  "include": ["src/**/*.ts"],
+  "include": ["scripts/src/**/*.ts"],
   "exclude": ["node_modules"]
 }

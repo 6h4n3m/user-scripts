@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Viki DASH Quality Floor
 // @namespace    ahmed.viki.quality.floor
-// @version      1.0.4
-// @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/viki.com.user.js
-// @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/viki.com.user.js
+// @version      1.1.0
+// @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/scripts/dist/viki.com.user.js
+// @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/scripts/dist/viki.com.user.js
 // @description  Keep Viki DASH playback at 1080p or higher when available.
 // @author       Ahmed Ghanem
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=viki.com
