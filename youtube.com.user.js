@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Preferred Quality
 // @namespace    ahmed.youtube.preferred.quality
-// @version      1.0.3
+// @version      1.0.4
 // @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/youtube.com.user.js
 // @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/youtube.com.user.js
 // @description  Prefer 1080p Premium when available, otherwise 1440p, otherwise 1080p and down.
@@ -23,26 +23,7 @@
 
   const QUALITY_ORDER = ['hd1440', 'hd1080', 'hd720', 'large', 'medium', 'small', 'tiny'];
   const PLAYER_SELECTOR = '#movie_player, #shorts-player';
-  const applied = new WeakMap();
-
-  function pickQuality(list) {
-    const playable = list.filter(
-      q => q && q.isPlayable !== false && q.quality && q.quality !== 'auto' && q.quality !== 'unknown'
-    );
-    if (!playable.length) return null;
-
-    const premium1080 = playable.find(
-      q => q.quality === 'hd1080' && (q.paygatedQualityDetails || /premium/i.test(q.qualityLabel || ''))
-    );
-    if (premium1080) return premium1080;
-
-    for (const level of QUALITY_ORDER) {
-      const match = playable.find(q => q.quality === level);
-      if (match) return match;
-    }
-
-    return playable[0];
-  }
+  let applied = new WeakMap();
 
   function apply(player) {
     if (
@@ -58,10 +39,23 @@
     if (!videoId || applied.get(player) === videoId) return;
 
     const list = player.getAvailableQualityData();
-    if (!Array.isArray(list) || !list.length) return;
+    if (!Array.isArray(list)) return;
 
-    const target = pickQuality(list);
-    if (!target) return;
+    const playable = list.filter(
+      q => q && q.isPlayable !== false && q.quality && q.quality !== 'auto' && q.quality !== 'unknown'
+    );
+    if (!playable.length) return;
+
+    let target = playable.find(
+      q => q.quality === 'hd1080' && (q.paygatedQualityDetails || /premium/i.test(q.qualityLabel || ''))
+    );
+    if (!target) {
+      for (const level of QUALITY_ORDER) {
+        target = playable.find(q => q.quality === level);
+        if (target) break;
+      }
+    }
+    target ||= playable[0];
 
     applied.set(player, videoId);
     if (target.formatId) {
@@ -71,20 +65,21 @@
     }
   }
 
+  window.addEventListener('yt-navigate-start', () => {
+    applied = new WeakMap();
+  });
+
   document.addEventListener(
     'loadedmetadata',
     event => {
-      if (!(event.target instanceof HTMLVideoElement)) return;
-      const player = event.target.closest(PLAYER_SELECTOR);
-      if (player) apply(player);
+      if (event.target instanceof HTMLVideoElement) {
+        apply(event.target.closest(PLAYER_SELECTOR));
+      }
     },
     true
   );
 
   for (const video of document.querySelectorAll('video')) {
-    if (video.readyState >= 1) {
-      const player = video.closest(PLAYER_SELECTOR);
-      if (player) apply(player);
-    }
+    if (video.readyState >= 1) apply(video.closest(PLAYER_SELECTOR));
   }
 })();
