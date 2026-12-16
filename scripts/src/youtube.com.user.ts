@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Preferred Quality
 // @namespace    ahmed.youtube.preferred.quality
-// @version      1.1.0
+// @version      1.1.1
 // @downloadURL  https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/scripts/dist/youtube.com.user.js
 // @updateURL    https://raw.githubusercontent.com/6h4n3m/user-scripts/refs/heads/master/scripts/dist/youtube.com.user.js
 // @description  Prefer 1080p Premium when available, otherwise 1440p, otherwise 1080p and down.
