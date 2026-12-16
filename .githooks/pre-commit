@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-staged_src=$(git diff --cached --name-only --diff-filter=ACM -- 'scripts/src/' 'scripts/build.mjs' 'tsconfig.json')
+staged_src=$(git diff --cached --name-only --diff-filter=ACM -- 'scripts/src/' 'tsconfig.json' '.oxfmtrc.json')
 [ -z "$staged_src" ] && exit 0
 
-if [ -x ./node_modules/.bin/tsc ]; then
-  node scripts/build.mjs
+if [ -x ./node_modules/.bin/tsc ] && [ -x ./node_modules/.bin/oxfmt ]; then
+  ./node_modules/.bin/tsc
+  ./node_modules/.bin/oxfmt scripts/dist
 else
-  echo "error: TypeScript compiler not found. Run 'npm install' first." >&2
+  echo "error: TypeScript compiler or oxfmt not found. Run 'npm install' first." >&2
   exit 1
 fi
 

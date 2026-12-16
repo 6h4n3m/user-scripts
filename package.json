@@ -2,11 +2,13 @@
   "name": "user-scripts",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "tsc && oxfmt scripts/dist",
     "check": "tsc --noEmit",
+    "format": "oxfmt",
     "prepare": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
+    "oxfmt": "^0.83.0",
     "typescript": "^7.0.2"
   }
 }
