@@ -11,10 +11,10 @@
 // @match        https://*.viki.com/*
 // @match        https://viki.com/*
 // @run-at       document-start
-// @sandbox      raw
 // @inject-into  page
 // @grant        none
 // ==/UserScript==
+
 'use strict';
 (() => {
     if (window.__vikiQualityFloorInstalled)

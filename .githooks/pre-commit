@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-staged_src=$(git diff --cached --name-only --diff-filter=ACM -- 'scripts/src/' 'tsconfig.json')
+staged_src=$(git diff --cached --name-only --diff-filter=ACM -- 'scripts/src/' 'scripts/build.mjs' 'tsconfig.json')
 [ -z "$staged_src" ] && exit 0
 
 if [ -x ./node_modules/.bin/tsc ]; then
-  ./node_modules/.bin/tsc
+  node scripts/build.mjs
 else
   echo "error: TypeScript compiler not found. Run 'npm install' first." >&2
   exit 1

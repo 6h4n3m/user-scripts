@@ -10,7 +10,6 @@
 // @match        https://www.youtube.com/*
 // @match        https://m.youtube.com/*
 // @run-at       document-start
-// @sandbox      raw
 // @inject-into  page
 // @grant        none
 // ==/UserScript==
